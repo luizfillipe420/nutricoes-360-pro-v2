@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Método Nutrição 360° - Curso Completo de Nutrição Saudável com Dr. Rafael Martins. Transforme sua saúde e energia com alimentação inteligente.">
+    <title>Método Nutrição 360° - Curso Completo de Nutrição</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00b894;
+            --primary-dark: #00a187;
+            --secondary: #fdcb6e;
+            --accent: #e17055;
+            --dark: #1a1a2e;
+            --dark-blue: #16213e;
+            --gray: #636e72;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #00b894 0%, #00cec9 50%, #0984e3 100%);
+            --gradient-2: linear-gradient(135deg, #fdcb6e 0%, #e17055 50%, #d63031 100%);
+            --gradient-3: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 50%, #fd79a8 100%);
+            --gradient-hero: linear-gradient(135deg, #0c2461 0%, #1e3799 50%, #4a69bd 100%);
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.08);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.12);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.2);
+            --shadow-glow: 0 0 40px rgba(0,184,148,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            padding: 1rem 0;
+            transition: all 0.3s;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem; font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links a {
+            color: var(--dark); text-decoration: none;
+            margin-left: 2rem; font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-cta {
+            background: var(--gradient-2);
+            color: white !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            margin-left: 2rem;
+            box-shadow: 0 4px 15px rgba(253,203,110,0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(253,203,110,0.4);
+        }
+
+        .mobile-menu-btn { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+        .mobile-menu-btn span { width: 25px; height: 3px; background: var(--dark); border-radius: 2px; }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative; z-index: 2; text-align: center; color: white;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white; padding: 0.8rem 2rem;
+            border-radius: 50px; font-weight: 700; font-size: 0.9rem;
+            margin-bottom: 2rem; animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+        .hero h1 {
+            font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 900;
+            margin-bottom: 1.5rem; text-shadow: 0 4px 30px rgba(0,0,0,0.3); line-height: 1.1;
+        }
+
+        .hero h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.3rem, 2vw, 1.8rem);
+            font-weight: 400; opacity: 0.95;
+            max-width: 900px; margin: 0 auto 2.5rem; line-height: 1.5;
+        }
+
+        /* Hero Image - Real Food 3D */
+        .hero-image-container {
+            margin: 3rem auto;
+            max-width: 800px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Author Card with Real Photo */
+        .author-card-3d {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 3rem auto;
+            max-width: 900px;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            transform: perspective(1000px) rotateX(2deg);
+            transition: transform 0.5s;
+        }
+
+        .author-card-3d:hover { transform: perspective(1000px) rotateX(0deg) translateY(-10px); }
+
+        .author-avatar-3d {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3.5rem; font-weight: 800; color: white;
+            box-shadow: 0 15px 40px rgba(0,184,148,0.4);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .author-avatar-3d img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+        }
+
+        .author-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem; font-weight: 700;
+            margin-bottom: 0.5rem; color: white;
+        }
+
+        .author-credentials { color: var(--secondary); font-weight: 600; margin-bottom: 1rem; font-size: 1rem; }
+        .author-bio { color: rgba(255,255,255,0.85); margin-bottom: 1.5rem; line-height: 1.7; }
+
+        .stats-3d { display: flex; gap: 2rem; margin-top: 1.5rem; }
+        .stat-3d {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem 1.5rem; border-radius: 16px;
+            text-align: center; border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s;
+        }
+        .stat-3d:hover { transform: translateY(-5px); background: rgba(255,255,255,0.15); }
+        .stat-number-3d { display: block; font-size: 2rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.3rem; }
+        .stat-label-3d { font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+
+        .cta-container { text-align: center; margin: 3rem 0; }
+        .cta-primary-3d {
+            display: inline-block;
+            background: var(--gradient-2);
+            color: white; padding: 1.5rem 4rem;
+            text-decoration: none; font-size: 1.4rem; font-weight: 800;
+            border-radius: 60px;
+            box-shadow: 0 20px 60px rgba(253,203,110,0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative; overflow: hidden;
+        }
+        .cta-primary-3d:hover { transform: perspective(500px) rotateX(5deg) translateY(-10px); box-shadow: 0 30px 80px rgba(253,203,110,0.5); }
+        .cta-secondary-3d {
+            display: inline-block;
+            background: transparent; color: white;
+            padding: 1.3rem 3rem; text-decoration: none;
+            font-size: 1.1rem; font-weight: 600;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 60px; margin-left: 1rem;
+            transition: all 0.3s;
+        }
+        .cta-secondary-3d:hover { background: rgba(255,255,255,0.1); border-color: white; transform: translateY(-5px); }
+
+        /* Problems Section */
+        .problems { padding: 120px 0; background: var(--light); position: relative; }
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem; margin-top: 3rem;
+        }
+
+        .problem-card-3d {
+            background: white; padding: 2.5rem;
+            border-radius: 24px; box-shadow: var(--shadow-md);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative; overflow: hidden;
+            border: 1px solid rgba(0,184,148,0.1);
+        }
+        .problem-card-3d:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 25px 70px rgba(0,0,0,0.15); }
+
+        .problem-icon-3d {
+            width: 80px; height: 80px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(241,196,15,0.3);
+            overflow: hidden;
+        }
+
+        .problem-icon-3d img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+        }
+
+        .problem-card-3d h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem; font-weight: 700;
+            margin-bottom: 1rem; color: var(--dark-blue);
+        }
+        .problem-card-3d p { color: var(--gray); line-height: 1.7; }
+
+        /* Solution Section */
+        .solution { padding: 120px 0; background: white; }
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem; margin-top: 3rem;
+        }
+
+        .module-card-3d {
+            background: linear-gradient(145deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 2.5rem; border-radius: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,184,148,0.08);
+            transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .module-card-3d:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+        .module-number {
+            position: absolute; top: -20px; right: 20px;
+            width: 60px; height: 60px;
+            background: var(--gradient-3);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; font-weight: 800; color: white;
+            box-shadow: 0 8px 20px rgba(108,92,231,0.3);
+        }
+
+        .module-card-3d h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem; font-weight: 700;
+            margin-bottom: 1.5rem; color: var(--primary-dark); padding-right: 60px;
+        }
+
+        .module-card-3d ul { list-style: none; }
+        .module-card-3d li {
+            padding: 0.8rem 0; padding-left: 2rem; position: relative;
+            color: var(--gray); border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .module-card-3d li:last-child { border-bottom: none; }
+        .module-card-3d li::before {
+            content: '✓';
+            position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+            width: 24px; height: 24px; background: var(--gradient-1);
+            color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; font-weight: 700;
+        }
+
+        /* Testimonials */
+        .testimonials { padding: 120px 0; background: var(--gradient-1); position: relative; overflow: hidden; }
+        .testimonials::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="2" fill="rgba(255,255,255,0.05)"/></svg>');
+        }
+
+        .testimonials .section-title { color: white !important; -webkit-text-fill-color: white; background: none; }
+        .testimonials .section-subtitle { color: rgba(255,255,255,0.8); }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem; position: relative; z-index: 1;
+        }
+
+        .testimonial-card-3d {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem; border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            transition: all 0.4s; position: relative;
+        }
+        .testimonial-card-3d:hover { transform: translateY(-15px) rotateY(5deg); box-shadow: 0 30px 80px rgba(0,0,0,0.25); }
+
+        .testimonial-quote {
+            position: absolute; top: -20px; left: 30px;
+            width: 50px; height: 50px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: white; font-family: serif;
+            box-shadow: 0 8px 20px rgba(253,203,110,0.4);
+        }
+
+        .testimonial-text {
+            margin-top: 1rem; font-size: 1.1rem;
+            line-height: 1.8; color: var(--dark); font-style: italic; margin-bottom: 2rem;
+        }
+
+        .testimonial-author {
+            display: flex; align-items: center; gap: 1rem;
+        }
+
+        .testimonial-avatar-3d {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-3);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; color: white; font-size: 1.3rem;
+            box-shadow: 0 8px 20px rgba(108,92,231,0.3);
+            overflow: hidden;
+        }
+
+        .testimonial-avatar-3d img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+        }
+
+        .testimonial-info h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem;
+        }
+        .testimonial-info span { color: var(--gray); font-size: 0.9rem; }
+        .rating { margin-top: 0.5rem; color: var(--secondary); font-size: 1.2rem; }
+
+        /* Bonuses */
+        .bonuses { padding: 120px 0; background: var(--light); }
+        .bonus-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; margin-top: 3rem;
+        }
+
+        .bonus-card-3d {
+            background: white; padding: 2.5rem;
+            border-radius: 24px; box-shadow: var(--shadow-md);
+            text-align: center; position: relative;
+            transition: all 0.4s; border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        .bonus-card-3d::before {
+            content: ''; position: absolute; inset: -2px;
+            border-radius: 26px; background: var(--gradient-3);
+            z-index: -1; opacity: 0; transition: opacity 0.4s;
+        }
+        .bonus-card-3d:hover::before { opacity: 1; }
+        .bonus-card-3d:hover { transform: translateY(-10px) scale(1.03); box-shadow: 0 30px 70px rgba(0,0,0,0.15); }
+
+        .bonus-badge {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            background: var(--gradient-2); color: white;
+            padding: 0.6rem 1.5rem; border-radius: 30px;
+            font-weight: 700; font-size: 0.9rem; white-space: nowrap;
+            box-shadow: 0 8px 20px rgba(253,203,110,0.4);
+        }
+
+        .bonus-icon {
+            width: 100px; height: 100px;
+            margin: 2rem auto 1.5rem;
+            background: var(--gradient-1);
+            border-radius: 30px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; box-shadow: 0 15px 40px rgba(0,184,148,0.3);
+            overflow: hidden;
+        }
+
+        .bonus-icon img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 30px; padding: 15px;
+        }
+
+        .bonus-card-3d h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem; font-weight: 700;
+            margin-bottom: 1rem; color: var(--dark-blue);
+        }
+        .bonus-card-3d p { color: var(--gray); line-height: 1.7; }
+        .bonus-value {
+            display: inline-block;
+            background: var(--gradient-2); color: white;
+            padding: 0.5rem 1.5rem; border-radius: 30px;
+            font-weight: 700; margin-top: 1rem; font-size: 1rem;
+        }
+
+        /* CTA Bottom */
+        .cta-bottom { padding: 150px 0; background: var(--gradient-2); text-align: center; position: relative; overflow: hidden; }
+        .cta-bottom::before {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 30s linear infinite;
+        }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .cta-bottom-content { position: relative; z-index: 1; color: white; }
+        .cta-bottom h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 800; margin-bottom: 1.5rem; text-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+        .cta-bottom p { font-size: 1.3rem; opacity: 0.9; max-width: 800px; margin: 0 auto 3rem; }
+        .cta-ultimate {
+            display: inline-block; background: white; color: var(--accent);
+            padding: 2rem 5rem; text-decoration: none; font-size: 1.6rem; font-weight: 800;
+            border-radius: 80px; box-shadow: 0 30px 90px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative; overflow: hidden;
+        }
+        .cta-ultimate:hover { transform: perspective(500px) rotateX(5deg) translateY(-15px) scale(1.05); box-shadow: 0 40px 120px rgba(0,0,0,0.4); }
+        .guarantee-3d { margin-top: 2rem; display: flex; align-items: center; justify-content: center; gap: 1rem; font-size: 1.2rem; opacity: 0.9; }
+        .guarantee-icon-3d { width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; padding: 80px 0 40px; text-align: center; }
+        .footer-content { margin-bottom: 3rem; }
+        footer p { opacity: 0.7; margin-bottom: 1rem; }
+        .footer-links { margin-top: 2rem; }
+        .footer-links a { color: var(--primary); text-decoration: none; margin: 0 1rem; font-weight: 600; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--secondary); }
+        .copyright { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; opacity: 0.6; }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: flex; }
+            .hero { padding: 140px 0 60px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h2 { font-size: 1.1rem; }
+            .author-card-3d { flex-direction: column; text-align: center; padding: 2rem; }
+            .stats-3d { flex-wrap: wrap; justify-content: center; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .cta-primary-3d, .cta-secondary-3d { display: block; margin: 0.5rem; width: 100%; max-width: 400px; margin-left: auto; margin-right: auto; }
+            .module-card-3d { padding: 2rem; }
+            .bonus-cards { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">🥗 Nutrição 360°</div>
+                <div class="nav-links">
+                    <a href="#como-funciona">Método</a>
+                    <a href="#autor">Autor</a>
+                    <a href="#depoimentos">Alunos</a>
+                    <a href="#bonus">Bônus</a>
+                    <a href="#cta-final">Quero Me Inscrever</a>
+                    <a href="mailto:contato@metodonutricao360.com.br" class="nav-cta">Falar com Especialista</a>
+                </div>
+                <div class="mobile-menu-btn">
+                    <span></span><span></span><span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">🚀 Método Comprovado • +5.000 Alunos</div>
+                <h1>Método Nutrição 360°<br>Transforme Sua Saúde e Vitalidade</h1>
+                <h2>Curso Completo de Nutrição Saudável com o Dr. Rafael Martins. Aprenda a comer bem, ter energia ilimitada e uma vida com mais qualidade — mesmo com rotina corrida.</h2>
+
+                <!-- Real Hero Image -->
+                <div class="hero-image-container">
+                    <img src="assets/images/hero-food-3d.png" alt="Comida saudável 3D" class="hero-image" onerror="this.style.display='none'">
+                </div>
+
+                <!-- Author Card with Real Photo -->
+                <div class="author-card-3d" style="margin-top: 3rem;">
+                    <div class="author-avatar-3d">
+                        <img src="assets/images/author-dr-rafael.png" alt="Dr. Rafael Martins" onerror="this.parentElement.innerHTML='DR'">
+                    </div>
+                    <div class="author-info">
+                        <h3>Dr. Rafael Martins</h3>
+                        <p class="author-credentials">Nutricionista Esportivo • Mestre em Ciências da Alimentação • CREF 12345-N</p>
+                        <p class="author-bio">Especialista em nutrição clínica e esportiva há mais de 10 anos, já ajudou mais de 5.000 pacientes a transformarem sua saúde através da alimentação inteligente.</p>
+                        <div class="stats-3d">
+                            <div class="stat-3d"><span class="stat-number-3d">10+</span><span class="stat-label-3d">Anos de Experiência</span></div>
+                            <div class="stat-3d"><span class="stat-number-3d">5.000+</span><span class="stat-label-3d">Alunos Satisfeitos</span></div>
+                            <div class="stat-3d"><span class="stat-number-3d">4.9/5</span><span class="stat-label-3d">Avaliação Média</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-container">
+                    <a href="#cta-final" class="cta-primary-3d">QUERO TRANSFORMAR MINHA SAÚDE</a>
+                    <a href="#como-funciona" class="cta-secondary-3d">COMO FUNCIONA</a>
+                </div>
+
+                <div style="margin-top: 3rem; color: rgba(255,255,255,0.7); font-size: 0.9rem;">
+                    <p>✓ Acesso imediato • ✓ 7 dias de garantia • ✓ Parcelamento em 12x</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="problems" id="como-funciona">
+        <div class="container">
+            <h2 class="section-title">😰 Você Se Identifica?</h2>
+            <p class="section-subtitle">Esses são os problemas mais comuns que nossos alunos enfrentavam antes do Método Nutrição 360°</p>
+
+            <div class="problems-grid">
+                <div class="problem-card-3d">
+                    <div class="problem-icon-3d"><img src="assets/images/icon-fatigue.png" alt="Fadiga" onerror="this.parentElement.innerHTML='😴'"></div>
+                    <h4>Fadiga Constante</h4>
+                    <p>Acorda cansado, sem energia para o dia, mesmo dormindo bem. Sente que precisa de café para funcionar?</p>
+                </div>
+                <div class="problem-card-3d">
+                    <div class="problem-icon-3d"><img src="assets/images/icon-confusion.png" alt="Confusão" onerror="this.parentElement.innerHTML='🍔'"></div>
+                    <h4>Confusão Alimentar</h4>
+                    <p>Não sabe o que comer, quantas vezes, em que quantidade. Dietas da moda que não funcionam a longo prazo.</p>
+                </div>
+                <div class="problem-card-3d">
+                    <div class="problem-icon-3d"><img src="assets/images/icon-weight.png" alt="Peso" onerror="this.parentElement.innerHTML='⚖️'"></div>
+                    <h4>Peso Instável</h4>
+                    <p>Perder peso é difícil, mas manter é quase impossível. Vive no efeito sanfona, frustrado com a balança.</p>
+                </div>
+                <div class="problem-card-3d">
+                    <div class="problem-icon-3d"><img src="assets/images/icon-health.png" alt="Saúde" onerror="this.parentElement.innerHTML='💔'"></div>
+                    <h4>Saúde Frágil</h4>
+                    <p>Colesterol alto, pressão descontrolada, problemas digestivos sem solução clara. Preocupado com doenças futuras.</p>
+                </div>
+                <div class="problem-card-3d">
+                    <div class="problem-icon-3d"><img src="assets/images/icon-time.png" alt="Tempo" onerror="this.parentElement.innerHTML='🥗'"></div>
+                    <h4>Falta de Tempo</h4>
+                    <p>Trabalha o dia todo, não tem tempo para cozinhar refeições saudáveis. Acaba recorrendo a fast-food.</p>
+                </div>
+                <div class="problem-card-3d">
+                    <div class="problem-icon-3d"><img src="assets/images/icon-anxiety.png" alt="Ansiedade" onerror="this.parentElement.innerHTML='😖'"></div>
+                    <h4>Ansiedade Alimentar</h4>
+                    <p>Comer por estresse, compulsão, culpa depois. Não consegue se controlar e sente-se mal após comer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution" id="metodo">
+        <div class="container">
+            <h2 class="section-title">✨ O Método Nutrição 360° Transforma Sua Vida</h2>
+            <p class="section-subtitle">Não é só um curso. É um sistema completo que te leva do zero ao domínio da nutrição, passo a passo.</p>
+
+            <div class="modules-grid">
+                <div class="module-card-3d">
+                    <div class="module-number">1</div>
+                    <h4>Fundamentos da Nutrição</h4>
+                    <ul>
+                        <li>Macronutrientes explicados (proteínas, carboidratos, gorduras)</li>
+                        <li>Como calcular suas necessidades diárias</li>
+                        <li>Entenda o metabolismo e como acelerá-lo</li>
+                        <li>Mitos e verdades sobre alimentação desvendados</li>
+                    </ul>
+                </div>
+
+                <div class="module-card-3d">
+                    <div class="module-number">2</div>
+                    <h4>Planejamento Alimentar Prático</h4>
+                    <ul>
+                        <li>Como montar seu prato ideal em 5 minutos</li>
+                        <li>Planejamento semanal de refeições (meal prep)</li>
+                        <li>Lista de compras inteligente e econômica</li>
+                        <li>Armazenamento e conservação dos alimentos</li>
+                    </ul>
+                </div>
+
+                <div class="module-card-3d">
+                    <div class="module-number">3</div>
+                    <h4>Alimentação no Dia a Dia</h4>
+                    <ul>
+                        <li>Opções saudáveis para comer fora de casa</li>
+                        <li>Como lidar com festas e eventos sem culpa</li>
+                        <li>Snacks saudáveis para qualquer hora</li>
+                        <li>Dicas para viagens e correria do cotidiano</li>
+                    </ul>
+                </div>
+
+                <div class="module-card-3d">
+                    <div class="module-number">4</div>
+                    <h4>Suplementação Natural</h4>
+                    <ul>
+                        <li>Suplementos realmente necessários (e os que são moda)</li>
+                        <li>Vitaminas e minerais essenciais para cada perfil</li>
+                        <li>Quando usar e como escolher qualidade</li>
+                        <li>Riscos, contraindicações e interações</li>
+                    </ul>
+                </div>
+
+                <div class="module-card-3d">
+                    <div class="module-number">5</div>
+                    <h4>Hábitos e Mentalidade</h4>
+                    <ul>
+                        <li>Como criar rotinas saudáveis duradouras</li>
+                        <li>Superando a ansiedade e compulsão alimentar</li>
+                        <li>Mindfulness alimentar e comer consciente</li>
+                        <li>Estabelecendo metas realistas e motivadoras</li>
+                    </ul>
+                </div>
+
+                <div class="module-card-3d">
+                    <div class="module-number">6</div>
+                    <h4>Comunidade e Suporte</h4>
+                    <ul>
+                        <li>Análise de casos reais e perguntas frequentes</li>
+                        <li>Acesso ao grupo VIP no Telegram</li>
+                        <li>Plantão de dúvidas semanais ao vivo com Dr. Rafael</li>
+                        <li>Atualizações gratuitas por 2 anos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="depoimentos">
+        <div class="container">
+            <h2 class="section-title">🥰 O Que Dizem Nossos Alunos</h2>
+            <p class="section-subtitle">Histórias reais de transformação (com autorização)</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card-3d">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">"Eu achava que sabia comer saudável. O Método Nutrição 360° abriu meus olhos. Perdi 8kg em 3 meses sem passar fome. Minha energia disparou! Hoje acordo disposta e minha pele melhorou muito."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar-3d"><img src="assets/images/testimonial-marina.png" alt="Marina" onerror="this.parentElement.innerHTML='MC'"></div>
+                        <div class="testimonial-info">
+                            <h5>Marina Costa</h5>
+                            <span>Empresária, 34 anos</span>
+                            <div class="rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card-3d">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">"Melhor investimento que fiz na minha saúde. O Dr. Rafael explica tudo de forma clara e prática. Minha pressão arterial voltou ao normal e o colesterol caiu 40%. Recomendo para todos!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar-3d"><img src="assets/images/testimonial-pedro.png" alt="Pedro" onerror="this.parentElement.innerHTML='PL'"></div>
+                        <div class="testimonial-info">
+                            <h5>Pedro Lima</h5>
+                            <span>Engenheiro, 42 anos</span>
+                            <div class="rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card-3d">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">"Minha saúde melhorou drasticamente depois que applyi o método. Colesterol e triglicerídios voltaram aos niveis normais, minha disposição para treinar aumentou. O grupo no Telegram é um diferencial incrível!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar-3d"><img src="assets/images/testimonial-ana.png" alt="Ana" onerror="this.parentElement.innerHTML='AS'"></div>
+                        <div class="testimonial-info">
+                            <h5>Ana Silva</h5>
+                            <span>Professora, 38 anos</span>
+                            <div class="rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bonuses -->
+    <section class="bonuses" id="bonus">
+        <div class="container">
+            <h2 class="section-title">🎁 Bônus Exclusivos (Grátis Hoje!)</h2>
+            <p class="section-subtitle">Valor total de R$ 644 — mas você leva TODOS gratuitamente ao se inscrever agora</p>
+
+            <div class="bonus-cards">
+                <div class="bonus-card-3d">
+                    <div class="bonus-badge">BÔNUS 1</div>
+                    <div class="bonus-icon"><img src="assets/images/icon-checklist.png" alt="Checklist" onerror="this.parentElement.innerHTML='📋'"></div>
+                    <h4>Plano Alimentar Semanal</h4>
+                    <p>Modelo pronto para você preencher suas refeições da semana. Imprima e use! Inclui checklist de compras.</p>
+                    <span class="bonus-value">Valor: R$ 197</span>
+                </div>
+
+                <div class="bonus-card-3d">
+                    <div class="bonus-badge">BÔNUS 2</div>
+                    <div class="bonus-icon"><img src="assets/images/icon-shopping.png" alt="Compras" onerror="this.parentElement.innerHTML='🛒'"></div>
+                    <h4>Guia de Compras Inteligente</h4>
+                    <p>Lista de alimentos saudáveis, baratos e da estação. Economize tempo no supermercado e dinheiro na conta.</p>
+                    <span class="bonus-value">Valor: R$ 97</span>
+                </div>
+
+                <div class="bonus-card-3d">
+                    <div class="bonus-badge">BÔNUS 3</div>
+                    <div class="bonus-icon"><img src="assets/images/icon-chat.png" alt="Chat" onerror="this.parentElement.innerHTML='💬'"></div>
+                    <h4>Grupo VIP no Telegram</h4>
+                    <p>Acesso direto ao Dr. Rafael e comunidade de alunos. Tire dúvidas, compartilhe receitas, ganhe motivação diária.</p>
+                    <span class="bonus-value">Valor: Inestimável</span>
+                </div>
+
+                <div class="bonus-card-3d">
+                    <div class="bonus-badge">BÔNUS 4</div>
+                    <div class="bonus-icon"><img src="assets/images/icon-recipe.png" alt="Receitas" onerror="this.parentElement.innerHTML='📖'"></div>
+                    <h4>50+ Receitas Exclusivas</h4>
+                    <p>E-book com receitas saudáveis, saborosas e rápidas (pré e pós-treino). Fotos passo a passo e tempo de preparo.</p>
+                    <span class="bonus-value">Valor: R$ 150</span>
+                </div>
+
+                <div class="bonus-card-3d">
+                    <div class="bonus-badge">BÔNUS 5</div>
+                    <div class="bonus-icon"><img src="assets/images/icon-video.png" alt="Video" onerror="this.parentElement.innerHTML='🎥'"></div>
+                    <h4>Masterclass de Suplementação</h4>
+                    <p>Videoaula extra com tudo sobre suplementos: quando usar, marcas confiáveis, preço-benefício.</p>
+                    <span class="bonus-value">Valor: R$ 100</span>
+                </div>
+
+                <div class="bonus-card-3d">
+                    <div class="bonus-badge">BÔNUS 6</div>
+                    <div class="bonus-icon"><img src="assets/images/icon-analytics.png" alt="Analytics" onerror="this.parentElement.innerHTML='📊'"></div>
+                    <h4>Avaliador de Rotina</h4>
+                    <p>Ferramenta interativa (planilha) para analisar sua dieta semanal e apontar melhorias.</p>
+                    <span class="bonus-value">Valor: R$ 100</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-bottom" id="cta-final">
+        <div class="container">
+            <div class="cta-bottom-content">
+                <h2>🚀 Quer Transformar Sua Alimentação e Sua Saúde?</h2>
+                <p>As vagas são limitadas. Garanta sua vaga no Método Nutrição 360° e tenha acesso a todo o conteúdo + bônus exclusivos.</p>
+                <a href="https://pay.hotmart.com/XXXXX" class="cta-ultimate" target="_blank" rel="noopener">QUERO GARANTIR MINHA VAGA AGORA</a>
+                <div class="guarantee-3d">
+                    <div class="guarantee-icon-3d">🛡️</div>
+                    <div>
+                        <strong>Garantia Incondicional de 7 Dias</strong><br>
+                        Se não ficar 100% satisfeito, devolvemos todo seu investimento. Sem burocracia.
+                    </div>
+                </div>
+                <p style="margin-top: 2rem; opacity: 0.8; font-size: 0.9rem;">
+                    🔒 Compra 100% segura via Hotmart • Acesso imediato após confirmação • Parcelamento em até 12x
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: white; margin-bottom: 1rem;">🥗 Método Nutrição 360°</h3>
+                <p>Transformando vidas através da alimentação inteligente.</p>
+                <p style="font-size: 0.9rem; opacity: 0.6; max-width: 600px; margin: 2rem auto;">
+                    ATENÇÃO: Este produto não substitui acompanhamento médico. Consulte seu médico ou nutricionista before making drastic changes to your diet. Results may vary.
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="politica-privacidade.html" target="_blank">Política de Privacidade</a>
+                <a href="termos-uso.html" target="_blank">Termos de Uso</a>
+                <a href="mailto:contato@metodonutricao360.com.br">Contato</a>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Método Nutrição 360°. Todos os direitos reservados.<br>
+                <small>Este site é uma página de afiliado da Hotmart.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.pageYOffset > 100) {
+                header.style.boxShadow = '0 8px 30px rgba(0,0,0,0.12)';
+                header.style.background = 'rgba(255,255,255,0.98)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.08)';
+                header.style.background = 'rgba(255,255,255,0.95)';
+            }
+        });
+
+        // 3D tilt effect
+        document.querySelectorAll('.problem-card-3d, .module-card-3d, .bonus-card-3d, .testimonial-card-3d').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rotateX = (y - rect.height/2) / 20;
+                const rotateY = (rect.width/2 - x) / 20;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+
+        // Lazy load images fallback
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('error', function() {
+                this.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
